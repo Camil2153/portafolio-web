@@ -1,0 +1,209 @@
+.glassy-navbar {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  width: 95%;
+  max-width: 340px;
+  margin: 0 auto;
+  pointer-events: none;
+
+  @media (max-width: 480px) {
+    width: 90%;
+    top: 8px;
+  }
+
+  .navbar-container {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 60px;
+    width: 100%;
+    background: rgba(39, 39, 39, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    padding: 0;
+    overflow: visible;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+
+  .nav-item-wrapper {
+    position: relative;
+    flex: 1;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+
+    // Área táctil grande invisible en móvil
+    @media (hover: none) and (pointer: coarse) {
+      height: 100px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -15px;
+        border-radius: 50%;
+        background: transparent;
+      }
+    }
+
+    // Hover solo en desktop
+    &:hover {
+      .nav-item {
+        transform: scale(1.4);
+      }
+      .icon-svg {
+        color: #ff8c00;
+      }
+      .tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(8px);
+      }
+    }
+
+    // NUEVO: Focus con teclado (Tab)
+    &:has(.nav-item:focus-visible) {
+      .nav-item {
+        transform: scale(1.4);
+        background: rgba(255, 140, 0, 0.15);
+      }
+      .icon-svg {
+        color: #ff8c00;
+      }
+      .tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(8px);
+      }
+    }
+
+    // Feedback al tocar en móvil
+    @media (hover: none) and (pointer: coarse) {
+      &:active {
+        .nav-item {
+          transform: translateY(-4px) scale(1.15);
+        }
+        .icon-svg {
+          color: #ff8c00;
+        }
+      }
+    }
+  }
+
+  .nav-item {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    pointer-events: auto;
+    touch-action: manipulation;
+    position: relative;
+
+    @media (max-width: 480px) {
+      padding: 24px;
+      min-width: 60px;
+      min-height: 60px;
+    }
+
+    // NUEVO: Estilos específicos para focus con teclado
+    &:focus-visible {
+      outline: 3px solid #ff8c00;
+      outline-offset: 6px;
+      box-shadow: 
+        0 0 0 6px rgba(255, 140, 0, 0.2),
+        0 0 20px rgba(255, 140, 0, 0.4);
+      transform: scale(1.4);
+      background: rgba(255, 140, 0, 0.15);
+    }
+
+    // Remover outline en click de mouse
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  .icon-svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 1.9;
+    color: rgba(255, 255, 255, 0.9);
+    transition: color 0.25s ease;
+  }
+
+  .tooltip {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    margin-top: 12px;
+    background: rgba(40, 40, 40, 0.95);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 20px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 7px solid transparent;
+      border-bottom-color: rgba(40, 40, 40, 0.95);
+    }
+
+    // Ocultar completamente en móvil (evita hover sticky)
+    @media (hover: none) and (pointer: coarse) {
+      display: none;
+    }
+  }
+
+  .spotlight {
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    animation: pulse 4s infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.7; }
+}
+
+// MEJORA EXTRA: Asegurar que el navbar sea fácil de encontrar con teclado
+.glassy-navbar:has(.nav-item:focus-visible) {
+  .navbar-container {
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.5),
+      0 0 0 2px rgba(255, 140, 0, 0.3);
+  }
+}

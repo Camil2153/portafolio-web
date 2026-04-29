@@ -1,0 +1,256 @@
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+
+  // scroll-snap SOLO en la página principal (clase añadida por App.jsx)
+  // En rutas de audiencia se añade .no-snap que desactiva esto
+  &:not(.no-snap) {
+    scroll-snap-type: y mandatory;
+  }
+
+  @media (max-width: 768px) {
+    scroll-snap-type: none;
+  }
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #000;
+  color: lightgrey;
+  height: 100%;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+#root, .App {
+  height: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// ─── SECCIONES SOLO EN LA PÁGINA PRINCIPAL ───────────────────
+// Antes: "section { height: 100vh }" afectaba TODAS las secciones
+// del DOM, incluyendo las de /clientes y /reclutadores.
+// Ahora solo aplica dentro de .main-sections.
+.main-sections section {
+  height: 100vh;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  @media (max-width: 768px) {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+// La sección Inicio no necesita padding-top extra
+.main-sections section#Inicio {
+  padding-top: 0;
+
+  @media (max-width: 768px) {
+    height: 100vh;
+    min-height: 100vh;
+  }
+}
+
+.main-sections section:not(#Inicio) {
+  padding-top: 0;
+}
+
+/* ============================================
+   ESTILOS DE FOCUS ACCESIBLES Y BONITOS
+   ============================================ */
+
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 4px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.18);
+  transition: outline 0.2s ease, outline-offset 0.2s ease;
+}
+
+a:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 6px;
+  background: rgba(255, 140, 0, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+button:focus-visible,
+.social-icon:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 4px;
+  box-shadow: 
+    0 0 0 6px rgba(255, 140, 0, 0.2),
+    0 0 20px rgba(255, 140, 0, 0.4);
+  transform: scale(1.05);
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 2px;
+  border-color: #ff8c00;
+  box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+nav a:focus-visible,
+nav button:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 6px;
+  background: rgba(255, 140, 0, 0.15);
+  border-radius: 8px;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+}
+
+.tech-icon-floating:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 6px;
+  transform: scale(1.2) translateY(-8px);
+  box-shadow: 0 12px 30px rgba(255, 140, 0, 0.5);
+  background: rgba(255, 140, 0, 0.25);
+  border-color: #ff8c00;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 10%;
+  background: #000000;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 10000;
+  transition: top 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 140, 0, 0.5);
+  text-decoration: none;
+
+  &:focus {
+    top: 20px;
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+}
+
+a:hover,
+button:hover {
+  opacity: 0.9;
+}
+
+body.user-is-tabbing {
+  *:focus-visible {
+    outline: 3px solid #ff8c00 !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.18) !important;
+  }
+
+  .service-card:has(.card-link:focus-visible),
+  .service-card:has(.card-link-mobile:focus-visible),
+  .service-item:has(.service-header:focus-visible),
+  .project-card:has(a:focus-visible),
+  .card:has(a:focus-visible, button:focus-visible) {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(255, 140, 0, 0.28);
+    transition: all 0.35s ease;
+  }
+}
+
+/* ============================================
+   ANIMACIONES REDUCIDAS PARA ACCESIBILIDAD
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-framer-component-type] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   HIGH CONTRAST MODE
+   ============================================ */
+
+@media (prefers-contrast: high) {
+  *:focus-visible {
+    outline-width: 4px;
+    outline-offset: 6px;
+  }
+  
+  a:focus-visible {
+    background: rgba(255, 140, 0, 0.3);
+  }
+
+  body {
+    color: #ffffff;
+  }
+
+  .contact-value,
+  .contact-label {
+    color: #ffffff;
+  }
+}
+
+/* ============================================
+   MEJORAS ADICIONALES DE ACCESIBILIDAD
+   ============================================ */
+
+@media (max-width: 768px) {
+  button,
+  a,
+  .social-icon,
+  .tech-icon-floating {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
